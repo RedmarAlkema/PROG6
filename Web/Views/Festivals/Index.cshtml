@@ -1,0 +1,40 @@
+@model FestivalFilterViewModel
+@{
+    ViewData["Title"] = "Festivals";
+}
+
+<h1>Festivals</h1>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label asp-for="From" class="form-label"></label>
+        <input asp-for="From" type="date" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Until" class="form-label"></label>
+        <input asp-for="Until" type="date" class="form-control" />
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button class="btn btn-outline-primary" type="submit">Filter</button>
+    </div>
+</form>
+
+<div class="row row-cols-1 row-cols-md-2 g-3">
+@foreach (var festival in Model.Festivals)
+{
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h4">@festival.Name</h2>
+                <p class="text-muted">@festival.Place | @festival.StartDate.ToString("dd-MM-yyyy") - @festival.EndDate.ToString("dd-MM-yyyy")</p>
+                <p>@festival.Description</p>
+                <p><strong>Admission from @festival.BasicPrice.ToString("C")</strong></p>
+                @if (!User.IsInRole("Administrator"))
+                {
+                    <a class="btn btn-primary" asp-controller="BookingWizard" asp-action="Start" asp-route-festivalId="@festival.Id">Book tickets</a>
+                }
+            </div>
+        </div>
+    </div>
+}
+</div>

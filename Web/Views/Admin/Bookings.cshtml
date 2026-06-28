@@ -1,0 +1,26 @@
+@model IEnumerable<Booking>
+@{
+    ViewData["Title"] = "All bookings";
+}
+
+<h1>All bookings</h1>
+<table class="table">
+    <thead><tr><th>Date</th><th>Customer</th><th>Festival</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var booking in Model)
+    {
+        <tr>
+            <td>@booking.BookingDate.ToLocalTime().ToString("dd-MM-yyyy HH:mm")</td>
+            <td>@booking.Customer?.FirstName @booking.Customer?.LastName</td>
+            <td>@booking.Package?.Festival?.Name</td>
+            <td>@booking.TotalPricePaid.ToString("C")</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@booking.Id">Details</a>
+                <form asp-action="Delete" asp-route-id="@booking.Id" method="post" class="d-inline">
+                    <button class="btn btn-link text-danger p-0 ms-2" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

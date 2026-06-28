@@ -1,0 +1,11 @@
+@model Booking
+@{
+    ViewData["Title"] = "Booking details";
+}
+
+<h1>Booking details</h1>
+<p><strong>Customer:</strong> @Model.Customer?.FirstName @Model.Customer?.LastName</p>
+<p><strong>Festival:</strong> @Model.Package?.Festival?.Name</p>
+<p><strong>Ticket:</strong> @Model.Package?.Name x @Model.Quantity</p>
+<p><strong>Total paid:</strong> @Model.TotalPricePaid.ToString("C")</p>
+<a asp-action="Bookings">Back</a>

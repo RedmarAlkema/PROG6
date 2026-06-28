@@ -1,0 +1,30 @@
+@model SelectTicketViewModel
+@{
+    ViewData["Title"] = "Select ticket";
+}
+
+<h1>Step 2: Select ticket</h1>
+
+<form asp-action="SelectTicket" method="post">
+    <input type="hidden" asp-for="FestivalId" />
+    <div class="mb-3">
+        <label asp-for="PackageId" class="form-label">Ticket</label>
+        <select asp-for="PackageId" class="form-select" required>
+            <option value="">Choose a ticket</option>
+            @foreach (var package in Model.Packages)
+            {
+                var itemTotal = package.PackageItems.Sum(x => (x.Item?.Price ?? 0) * x.Quantity);
+                <option value="@package.Id">@package.Name - @((package.Festival!.BasicPrice + itemTotal).ToString("C"))</option>
+            }
+        </select>
+        <span asp-validation-for="PackageId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TicketQuantity" class="form-label"></label>
+        <input asp-for="TicketQuantity" class="form-control" min="1" />
+        <span asp-validation-for="TicketQuantity" class="text-danger"></span>
+    </div>
+    <a class="btn btn-outline-secondary" asp-controller="Festivals" asp-action="Index">Back</a>
+    <button class="btn btn-primary" type="submit">Next</button>
+    <a class="btn btn-link" asp-action="Cancel">Cancel</a>
+</form>

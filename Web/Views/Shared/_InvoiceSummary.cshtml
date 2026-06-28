@@ -1,0 +1,18 @@
+@model InvoiceViewModel
+
+<section class="mb-4">
+    <h2 class="h4">@Model.Package.Festival?.Name - @Model.Package.Name</h2>
+    <p>@Model.TicketQuantity ticket(s)</p>
+    <table class="table">
+        <tbody>
+        <tr><th>Tickets</th><td>@Model.Price.TicketSubtotal.ToString("C")</td></tr>
+        <tr><th>Extra items</th><td>@Model.Price.ExtraItemsSubtotal.ToString("C")</td></tr>
+        <tr><th>Subtotal</th><td>@Model.Price.Subtotal.ToString("C")</td></tr>
+        @foreach (var discount in Model.Price.Discounts)
+        {
+            <tr><th>@discount.Name</th><td>-@discount.Amount.ToString("C")</td></tr>
+        }
+        <tr class="table-active"><th>Total</th><td><strong>@Model.Price.Total.ToString("C")</strong></td></tr>
+        </tbody>
+    </table>
+</section>

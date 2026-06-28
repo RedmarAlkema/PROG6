@@ -1,0 +1,24 @@
+@model IEnumerable<Customer>
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<h1>Customers</h1>
+<table class="table">
+    <thead><tr><th>Name</th><th>Email</th><th>Loyalty card</th></tr></thead>
+    <tbody>
+    @foreach (var customer in Model)
+    {
+        <tr>
+            <td>@customer.FirstName @customer.LastName</td>
+            <td>@customer.Email</td>
+            <td>
+                <form asp-action="ToggleLoyalty" method="post">
+                    <input type="hidden" name="customerId" value="@customer.Id" />
+                    <button class="btn btn-outline-primary btn-sm" type="submit">Grant / revoke</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,39 @@
+@model ExtraItemsViewModel
+@{
+    ViewData["Title"] = "Extra items";
+}
+
+<h1>Step 3: Extra items</h1>
+
+<form asp-action="ExtraItems" method="post">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Item</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th style="width: 10rem;">Quantity</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for (var i = 0; i < Model.Items.Count; i++)
+        {
+            <tr>
+                <td>
+                    @Model.Items[i].Name
+                    <input type="hidden" asp-for="Items[i].ItemId" />
+                    <input type="hidden" asp-for="Items[i].Name" />
+                    <input type="hidden" asp-for="Items[i].Type" />
+                    <input type="hidden" asp-for="Items[i].Price" />
+                </td>
+                <td>@Model.Items[i].Type</td>
+                <td>@Model.Items[i].Price.ToString("C")</td>
+                <td><input asp-for="Items[i].Quantity" class="form-control" min="0" /></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <a class="btn btn-outline-secondary" asp-action="SelectTicket">Back</a>
+    <button class="btn btn-primary" type="submit">Next</button>
+    <a class="btn btn-link" asp-action="Cancel">Cancel</a>
+</form>

@@ -1,0 +1,17 @@
+@model Booking
+@{
+    ViewData["Title"] = "Invoice";
+}
+
+<h1>Invoice</h1>
+<p><strong>Customer:</strong> @Model.Customer?.FirstName @Model.Customer?.LastName</p>
+<p><strong>Festival:</strong> @Model.Package?.Festival?.Name</p>
+<p><strong>Ticket:</strong> @Model.Package?.Name x @Model.Quantity</p>
+<h2 class="h5">Extra items</h2>
+<ul>
+@foreach (var item in Model.BookingItems)
+{
+    <li>@item.Item?.Name x @item.Quantity</li>
+}
+</ul>
+<p class="fs-4"><strong>Total paid:</strong> @Model.TotalPricePaid.ToString("C")</p>

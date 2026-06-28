@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "pBB5FApFaRU=",
+  "success": true,
+  "projectFilePath": "C:\\PROG6\\FestivalTickets.Domain\\FestivalTickets.Domain.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ragal\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.9\\microsoft.netcore.app.ref.9.0.9.nupkg.sha512",
+    "C:\\Users\\ragal\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.9\\microsoft.windowsdesktop.app.ref.9.0.9.nupkg.sha512",
+    "C:\\Users\\ragal\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.9\\microsoft.aspnetcore.app.ref.9.0.9.nupkg.sha512"
+  ],
+  "logs": []
+}

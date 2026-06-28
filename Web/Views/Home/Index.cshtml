@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="p-4 mb-4 bg-light rounded-3">
+    <h1 class="display-5">Festival Tickets</h1>
+    <p class="lead">Book festival tickets, add extras and review your invoices.</p>
+    @if (User.IsInRole("Administrator"))
+    {
+        <a class="btn btn-primary" asp-controller="Admin" asp-action="Bookings">View all bookings</a>
+    }
+    else
+    {
+        <a class="btn btn-primary" asp-controller="Festivals" asp-action="Index">Start booking</a>
+    }
+</div>
